@@ -1,0 +1,41 @@
+{
+  "verifiedAt": "2026-08-24T04:28:01+00:00",
+  "dataset": {
+    "matchingPairs": 9900,
+    "positivePairs": 1980,
+    "generatedNegativePairs": 7920,
+    "splitLeakageDetected": false,
+    "deterministicCsvSha256": "89fe78648d535fe81b81d2a616a15ecc1d841ddfb3103283adf3eb6c9720275b"
+  },
+  "matchingModel": {
+    "version": "matching-v1-bootstrap",
+    "selectedEstimator": "logistic_regression",
+    "testAccuracy": 1.0,
+    "testPrecision": 1.0,
+    "testRecall": 1.0,
+    "testF1": 1.0,
+    "testRocAuc": 1.0,
+    "testPrAuc": 1.0,
+    "artifactSha256": "d31cecc750750d2841bc2e9feeecc6662ea252dc904f2e32b8c20b2172d3ab85",
+    "bootstrapLimitation": "Synthetic payment text explicitly contains invoice identifiers; these metrics are not production performance estimates."
+  },
+  "riskModel": {
+    "version": "anomaly-v1",
+    "testRecords": 7500,
+    "testAnomalyRate": 0.053333,
+    "artifactSha256": "e33955065973c50e2fb3273adf9e136e67135d93a150fe5d7c71c03d74a4f439",
+    "bootstrapLimitation": "Unsupervised anomalies are not fraud labels."
+  },
+  "checks": {
+    "pythonCompileAll": "PASS",
+    "backendIntegratedSmokeAssertions": 22,
+    "backendIntegratedSmoke": "PASS",
+    "reconciliationListSelectQueries": 2,
+    "confirmRejectFeedbackLabels": "PASS",
+    "uploadValidation": "PASS",
+    "feedbackCsvExport": "PASS",
+    "frontendTypeScript": "PASS",
+    "frontendViteBundle": "BLOCKED_IN_CURRENT_LINUX_ENV"
+  },
+  "environmentBlocker": "The uploaded node_modules contains only @rolldown/binding-win32-x64-msvc. Vite on this Linux verification host requires @rolldown/binding-linux-x64-gnu; npm registry access is unavailable. Run npm install/npm ci on the target platform before npm run build."
+}

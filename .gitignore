@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environment
+.venv/
+venv/
+
+# Environment
+.env
+
+# Node
+node_modules/
+.next/
+
+# IDE
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Machine Learning
+models/*.pkl
+models/*.joblib
+
+# Dataset
+datasets/raw/
+datasets/processed/
+
+# Local runtime data
+*.db
+uploads/

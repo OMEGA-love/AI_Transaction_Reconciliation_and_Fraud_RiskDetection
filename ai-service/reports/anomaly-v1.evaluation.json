@@ -1,0 +1,70 @@
+{
+  "modelVersion": "anomaly-v1",
+  "datasetVersion": "bank-transactions-50000-augmented",
+  "featureSchemaVersion": "risk-features-v1",
+  "artifactSha256": "e33955065973c50e2fb3273adf9e136e67135d93a150fe5d7c71c03d74a4f439",
+  "trainedAt": "2026-08-24T04:12:06.576525+00:00",
+  "anomalyThreshold": -0.55660518,
+  "scoreLow": -0.60552167,
+  "scoreHigh": -0.40618148,
+  "sourceRecords": 50000,
+  "validRecords": 50000,
+  "accountCount": 495,
+  "splitCounts": {
+    "train": 35000,
+    "validation": 7500,
+    "test": 7500
+  },
+  "evaluation": {
+    "train": {
+      "records": 35000,
+      "anomalyCount": 3943,
+      "anomalyRate": 0.112657,
+      "scoreQuantiles": {
+        "q01": -0.659202,
+        "q05": -0.611791,
+        "q50": -0.461519,
+        "q95": -0.406928,
+        "q99": -0.399649
+      }
+    },
+    "validation": {
+      "records": 7500,
+      "anomalyCount": 375,
+      "anomalyRate": 0.05,
+      "scoreQuantiles": {
+        "q01": -0.605522,
+        "q05": -0.556605,
+        "q50": -0.456415,
+        "q95": -0.406181,
+        "q99": -0.399282
+      }
+    },
+    "test": {
+      "records": 7500,
+      "anomalyCount": 400,
+      "anomalyRate": 0.053333,
+      "scoreQuantiles": {
+        "q01": -0.604202,
+        "q05": -0.557971,
+        "q50": -0.457353,
+        "q95": -0.406968,
+        "q99": -0.399086
+      }
+    }
+  },
+  "libraryVersions": {
+    "python": "3.12.13",
+    "scikitLearn": "1.8.0",
+    "pandas": "2.2.3",
+    "numpy": "2.3.5",
+    "joblib": "1.5.3"
+  },
+  "limitations": [
+    "The training dataset is augmented and has no reviewed anomaly labels",
+    "The five-percent validation quantile is an operational bootstrap threshold",
+    "Anomaly rate is not equivalent to a fraud rate"
+  ],
+  "artifact": "models/risk/anomaly-v1.joblib",
+  "metadata": "models/risk/anomaly-v1.metadata.json"
+}

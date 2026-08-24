@@ -1,0 +1,122 @@
+{
+  "modelVersion": "matching-v1-bootstrap",
+  "datasetVersion": "matching-bootstrap-2026-08",
+  "featureSchemaVersion": "matching-features-v1",
+  "artifactSha256": "d31cecc750750d2841bc2e9feeecc6662ea252dc904f2e32b8c20b2172d3ab85",
+  "trainedAt": "2026-08-24T04:16:49.405312+00:00",
+  "selectedEstimator": "logistic_regression",
+  "matchedThreshold": 0.8,
+  "suggestedThreshold": 0.5,
+  "splitCounts": {
+    "test": {
+      "records": 1485,
+      "positive": 297,
+      "negative": 1188,
+      "uniqueInvoices": 297
+    },
+    "train": {
+      "records": 6930,
+      "positive": 1386,
+      "negative": 5544,
+      "uniqueInvoices": 1386
+    },
+    "validation": {
+      "records": 1485,
+      "positive": 297,
+      "negative": 1188,
+      "uniqueInvoices": 297
+    }
+  },
+  "testMetrics": {
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "rocAuc": 1.0,
+    "prAuc": 1.0,
+    "brierScore": 0.000251,
+    "confusionMatrix": [
+      [
+        1188,
+        0
+      ],
+      [
+        0,
+        297
+      ]
+    ]
+  },
+  "libraryVersions": {
+    "python": "3.12.13",
+    "scikitLearn": "1.8.0",
+    "pandas": "2.2.3",
+    "numpy": "2.3.5",
+    "joblib": "1.5.3"
+  },
+  "limitations": [
+    "Bootstrap negative labels are generated",
+    "Invoice fields are payment-ground-truth proxies",
+    "Synthetic text often contains the invoice identifier explicitly"
+  ],
+  "artifact": "models/matching/matching-v1-bootstrap.joblib",
+  "metadata": "models/matching/matching-v1-bootstrap.metadata.json",
+  "candidateValidationMetrics": {
+    "logistic_regression": {
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "rocAuc": 1.0,
+      "prAuc": 1.0,
+      "brierScore": 0.002386,
+      "confusionMatrix": [
+        [
+          1188,
+          0
+        ],
+        [
+          0,
+          297
+        ]
+      ]
+    },
+    "random_forest": {
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "rocAuc": 1.0,
+      "prAuc": 1.0,
+      "brierScore": 0.0,
+      "confusionMatrix": [
+        [
+          1188,
+          0
+        ],
+        [
+          0,
+          297
+        ]
+      ]
+    },
+    "hist_gradient_boosting": {
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "rocAuc": 1.0,
+      "prAuc": 1.0,
+      "brierScore": 0.0,
+      "confusionMatrix": [
+        [
+          1188,
+          0
+        ],
+        [
+          0,
+          297
+        ]
+      ]
+    }
+  }
+}

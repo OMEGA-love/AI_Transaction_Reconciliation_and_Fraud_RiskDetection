@@ -1,0 +1,35 @@
+{
+  "datasetVersion": "matching-bootstrap-2026-08",
+  "sourceDirectory": "datasets/bootstrap",
+  "output": "datasets/training/matching_pairs.csv",
+  "seed": 42,
+  "negativeStrategy": "four nearest amount/date candidates within split",
+  "negativesPerPositive": 4,
+  "sourceGroundTruthRecords": 1980,
+  "pairRecords": 9900,
+  "uniqueInvoices": 1980,
+  "uniqueTransactions": 1980,
+  "splitCounts": {
+    "test": {
+      "records": 1485,
+      "positive": 297,
+      "negative": 1188
+    },
+    "train": {
+      "records": 6930,
+      "positive": 1386,
+      "negative": 5544
+    },
+    "validation": {
+      "records": 1485,
+      "positive": 297,
+      "negative": 1188
+    }
+  },
+  "limitations": [
+    "Invoice fields are payment-ground-truth proxies, not real invoice documents",
+    "Negative labels are generated and must not be represented as user review",
+    "Email and OCR text frequently contain the invoice identifier explicitly",
+    "The bootstrap data is synthetic and uses one recipient"
+  ]
+}

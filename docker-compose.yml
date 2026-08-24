@@ -1,0 +1,63 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: ai-postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-ai_reconciliation}
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  ai-service:
+    build: ./ai-service
+    container_name: ai-service
+    environment:
+      APP_ENV: ${APP_ENV:-development}
+      DATABASE_URL: postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@postgres:5432/${POSTGRES_DB:-ai_reconciliation}
+      CORS_ORIGINS: ${CORS_ORIGINS:-}
+      MATCHING_MATCHED_THRESHOLD: ${MATCHING_MATCHED_THRESHOLD:-80}
+      MATCHING_SUGGESTED_THRESHOLD: ${MATCHING_SUGGESTED_THRESHOLD:-50}
+      MATCHING_MODEL_ENABLED: ${MATCHING_MODEL_ENABLED:-true}
+      MATCHING_MODEL_PATH: ${MATCHING_MODEL_PATH:-models/matching/matching-v1-bootstrap.joblib}
+      MATCHING_MODEL_METADATA_PATH: ${MATCHING_MODEL_METADATA_PATH:-models/matching/matching-v1-bootstrap.metadata.json}
+      MATCHING_MODEL_MATCHED_THRESHOLD: ${MATCHING_MODEL_MATCHED_THRESHOLD:-0.80}
+      MATCHING_MODEL_SUGGESTED_THRESHOLD: ${MATCHING_MODEL_SUGGESTED_THRESHOLD:-0.50}
+      RISK_MODEL_ENABLED: ${RISK_MODEL_ENABLED:-true}
+      RISK_MODEL_PATH: ${RISK_MODEL_PATH:-models/risk/anomaly-v1.joblib}
+      RISK_MODEL_METADATA_PATH: ${RISK_MODEL_METADATA_PATH:-models/risk/anomaly-v1.metadata.json}
+      UPLOAD_MAX_SIZE_MB: ${UPLOAD_MAX_SIZE_MB:-10}
+      IMAGE_MAX_PIXELS: ${IMAGE_MAX_PIXELS:-25000000}
+      IMPORT_MAX_ROWS: ${IMPORT_MAX_ROWS:-10000}
+      UPLOAD_DIRECTORY: ${UPLOAD_DIRECTORY:-/app/uploads}
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ai_uploads:/app/uploads
+
+  ai-client:
+    build:
+      context: ./ai-client
+      args:
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-/api}
+    container_name: ai-client
+    environment:
+      CLIENT_MAX_BODY_SIZE: ${UPLOAD_MAX_SIZE_MB:-10}m
+    ports:
+      - "5175:80"
+    depends_on:
+      - ai-service
+
+volumes:
+  postgres_data:
+  ai_uploads:
